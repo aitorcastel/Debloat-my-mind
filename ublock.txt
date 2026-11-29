@@ -1,0 +1,59 @@
+! Title: Hide YouTube Shorts
+! Description: Hide all traces of YouTube shorts videos on YouTube
+! Version: 2026.4.29
+! Last modified: 2026-04-29 19:49
+! Expires: 2 weeks (update frequency)
+! Homepage: https://github.com/gijsdev/ublock-hide-yt-shorts
+! License: https://github.com/gijsdev/ublock-hide-yt-shorts/blob/master/LICENSE.md
+
+! Hide all videos with the shorts indicator
+www.youtube.com##ytd-thumbnail-overlay-time-status-renderer[overlay-style="SHORTS"]:upward(ytd-video-renderer)
+
+! Remove generic shorts shelf except on history page
+www.youtube.com##:matches-path(/^(?!\/feed\/history).*$/)ytd-reel-shelf-renderer
+
+! Remove rich shelf shorts section
+www.youtube.com##ytd-rich-shelf-renderer[is-shorts],ytd-rich-shelf-renderer[is-shorts]:upward(ytd-rich-section-renderer)
+www.youtube.com##ytd-rich-item-renderer[rendered-from-rich-grid] ytm-shorts-lockup-view-model:upward(ytd-rich-item-renderer[rendered-from-rich-grid])
+
+! Hide shorts button in sidebar
+www.youtube.com##ytd-guide-entry-renderer:has(.ytd-guide-entry-renderer[title="Shorts"])
+! Tablet resolution
+www.youtube.com##ytd-mini-guide-entry-renderer:has(.ytd-mini-guide-entry-renderer[title="Shorts"])
+
+! Hide shorts tab on channel pages
+www.youtube.com##yt-tab-shape[tab-title="Shorts"]
+
+! Hide shorts filter/category on top of homepage and search pages
+www.youtube.com##yt-chip-cloud-chip-renderer:has(.ytChipShapeInactive:has-text(/^Shorts$/i))
+
+! Hide shorts sections on search page
+www.youtube.com##ytm-shorts-lockup-view-model-v2:upward(grid-shelf-view-model)
+
+
+! ===== Instagram: block Reels, allow reels sent by friends =====
+
+! Reels button in the sidebar / bottom nav bar
+instagram.com##a[href="/reels/"]
+
+! Reels tab on profile pages
+instagram.com##a[href$="/reels/"][role="tab"]
+
+! Reels in the home feed only (never inside the reel viewer)
+instagram.com##:matches-path(/^\/$/) article:not(div[role="dialog"] article):has(a[href*="/reel/"])
+
+! Reel tiles on the Explore grid only
+instagram.com##:matches-path(/^\/explore/) a[href*="/reel/"]:not(div[role="dialog"] a)
+
+! Hide "Suggested for you" posts in the home feed
+instagram.com##:matches-path(/^\/$/) article:has(span:has-text(/^Suggested for you$/))
+
+! Hide the "Suggested for you" accounts box in the feed
+instagram.com##:matches-path(/^\/$/) span:has-text(/^Suggested for you$/):upward(4)
+
+! Hide feed posts from accounts I don't follow (they show a "Follow" button)
+instagram.com##:matches-path(/^\/$/) article:has(button:has-text(/^Follow$/))
+instagram.com##:matches-path(/^\/$/) article:has(div[role="button"]:has-text(/^Follow$/))
+
+! Hide ads too (also from accounts you don't follow)
+instagram.com##:matches-path(/^\/$/) article:has(span:has-text(/^Sponsored$/))

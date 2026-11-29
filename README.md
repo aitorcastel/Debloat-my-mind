@@ -10,6 +10,8 @@ A personal [uBlock Origin](https://github.com/gorhill/uBlock) filter list that s
 
 The goal is simple: **keep the content you actually came for, remove the bottomless-scroll bait.**
 
+> This started as a random Sunday experiment. It's not a polished project, just something that works for me right now. I'll probably keep tweaking it over time as the sites change and as I think of new things to cut. If it's useful to you too, great.
+
 ## What it does
 
 ### YouTube

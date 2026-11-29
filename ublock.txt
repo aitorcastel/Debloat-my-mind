@@ -31,6 +31,27 @@ www.youtube.com##yt-chip-cloud-chip-renderer:has(.ytChipShapeInactive:has-text(/
 www.youtube.com##ytm-shorts-lockup-view-model-v2:upward(grid-shelf-view-model)
 
 
+! ===== YouTube: remove games (Playables) =====
+
+! "Playables" and "Gaming" in the left sidebar
+youtube.com##ytd-guide-entry-renderer:has(a[href^="/playables"])
+youtube.com##ytd-guide-entry-renderer:has(a[href^="/gaming"])
+youtube.com##ytd-mini-guide-entry-renderer:has(a[href^="/playables"])
+
+! Games shelves on the home page and in search
+youtube.com##ytd-rich-section-renderer:has(a[href*="/playables"])
+youtube.com##ytd-rich-shelf-renderer:has(a[href*="/playables"])
+youtube.com##ytd-rich-item-renderer:has(a[href*="/playables"])
+youtube.com##ytd-shelf-renderer:has(a[href*="/playables"])
+
+! Mobile site (m.youtube.com)
+youtube.com##ytm-rich-section-renderer:has(a[href*="/playables"])
+youtube.com##ytm-pivot-bar-item-renderer:has(a[href^="/playables"])
+
+! Block the games page itself if opened directly
+||youtube.com/playables$document
+
+
 ! ===== Instagram: block Reels, allow reels sent by friends =====
 
 ! Reels button in the sidebar / bottom nav bar

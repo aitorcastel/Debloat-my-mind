@@ -17,6 +17,7 @@ The goal is simple: **keep the content you actually came for, remove the bottoml
 ### YouTube
 - Hides all **Shorts** — thumbnails with the Shorts indicator, the Shorts shelf, rich-grid Shorts sections, the Shorts button in the sidebar (desktop and tablet), the Shorts tab on channel pages, the Shorts filter chip, and Shorts on the search page.
 - The generic Shorts shelf is still shown on your **History** page, so you can review what you've watched.
+- Removes **games (Playables)** — the "Playables" and "Gaming" entries in the sidebar, the games shelves on the home page and in search (desktop and mobile), and blocks the `/playables` page if opened directly.
 
 ### Instagram
 - Removes the **Reels** button from the sidebar / bottom nav and the Reels tab on profile pages.
